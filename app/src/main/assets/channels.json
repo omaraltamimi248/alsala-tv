@@ -1,0 +1,52 @@
+{
+  "channels": [
+    { "n": 1, "group": "الأساسيات", "name": "قناة القرآن الكريم", "id": 759346, "aliases": ["القرآن الكريم", "القران الكريم", "Saudi Quran", "Quran TV"] },
+    { "n": 2, "group": "الأساسيات", "name": "قناة السنة النبوية", "id": 759348, "aliases": ["السنة النبوية", "Saudi Sunnah", "Saudi Sunna", "Sunnah TV"] },
+    { "n": 3, "group": "الأساسيات", "name": "قناة المجد العامة", "aliases": ["المجد العامة", "المجد", "Al Majd", "Majd TV"] },
+    { "n": 4, "group": "الأساسيات", "name": "قناة السعودية", "id": 757954, "aliases": ["السعودية", "Saudi 1", "Saudi TV", "Saudia"] },
+    { "n": 5, "group": "الأساسيات", "name": "قناة الإخبارية", "id": 757957, "aliases": ["الإخبارية", "الاخبارية", "Saudi Ekhbariya", "Ekhbariya"] },
+    { "n": 6, "group": "الأساسيات", "name": "قناة SBC", "id": 757965, "aliases": ["SBC", "SBC 1", "SBC HD"] },
+    { "n": 7, "group": "الأساسيات", "name": "قناة ذكريات", "id": 757963, "aliases": ["ذكريات", "Saudi Thikrayat", "Thikrayat", "Zekrayat"] },
+    { "n": 8, "group": "الأساسيات", "name": "قناة السعودية الآن", "id": 757960, "aliases": ["السعودية الآن", "Saudi Alaan", "Saudi Alan", "Saudi Now"] },
+    { "n": 9, "group": "الأساسيات", "name": "السعودية الرياضية", "id": 756796, "aliases": ["SSC", "KSA Sports", "Saudia Sports", "Saudi Sports"] },
+    { "n": 10, "group": "الأساسيات", "name": "العربية", "id": 757087, "aliases": ["Al Arabiya", "Arabiya"] },
+    { "n": 11, "group": "الأساسيات", "name": "الحدث", "id": 757090, "aliases": ["Al Hadath", "Alarabiya Alhadath", "Hadath"] },
+    { "n": 12, "group": "الأساسيات", "name": "الجزيرة", "id": 749137, "aliases": ["Al Jazeera", "Aljazeera", "Jazeera Arabic"] },
+    { "n": 13, "group": "الأساسيات", "name": "سكاي نيوز عربية", "id": 757093, "aliases": ["Sky News Arabia", "Sky News Arabic", "سكاي نيوز"] },
+    { "n": 14, "group": "الأساسيات", "name": "BBC عربي", "id": 748858, "aliases": ["BBC Arabic"] },
+    { "n": 15, "group": "الأساسيات", "name": "MBC 1", "id": 757139, "aliases": ["MBC1", "MBC One"] },
+    { "n": 16, "group": "الأساسيات", "name": "قناة بداية", "id": 759536, "aliases": ["بداية", "Bedaya", "Bidaya"] },
+    { "n": 17, "group": "الأساسيات", "name": "سبيستون", "id": 758778, "aliases": ["Spacetoon", "SpaceToon"] },
+    { "n": 18, "group": "الأساسيات", "name": "كرتون نتورك بالعربية", "id": 748896, "aliases": ["Cartoon Network Arabic", "Cartoon Network", "CN Arabic"] },
+    { "n": 19, "group": "الأساسيات", "name": "طيور الجنة", "id": 758828, "aliases": ["Toyor Aljanah", "Toyor Al Janah", "Toyor"] },
+    { "n": 20, "group": "الأساسيات", "name": "ماجد", "id": 758138, "aliases": ["Majid Kids", "Majid TV", "ماجد كيدز"] },
+    { "n": 21, "group": "الأساسيات", "name": "براعم", "id": 758111, "aliases": ["Baraem", "Baraem TV"] },
+    { "n": 22, "group": "الأساسيات", "name": "الصحراء", "aliases": ["Al Sahara", "Sahara TV", "قناة الصحراء"] },
+    { "n": 23, "group": "الأساسيات", "name": "المرقاب", "aliases": ["Al Marqab", "Marqab TV", "Mirqab"] },
+    { "n": 24, "group": "الأساسيات", "name": "الأماكن", "aliases": ["Al Amaken", "Amaken TV", "الاماكن"] },
+
+    { "n": 25, "group": "ثمانية — الدوري السعودي", "name": "ثمانية 1", "id": 748598, "aliases": ["THAMANYA 1 HD (F)", "THAMANYA 1", "ثمانية 1"], "selected": true },
+    { "n": 26, "group": "ثمانية — الدوري السعودي", "name": "ثمانية 2", "id": 748599, "aliases": ["THAMANYA 2 HD (F)", "THAMANYA 2", "ثمانية 2"], "selected": true },
+    { "n": 27, "group": "ثمانية — الدوري السعودي", "name": "ثمانية 3", "id": 748600, "aliases": ["THAMANYA 3 HD (F)", "THAMANYA 3", "ثمانية 3"], "selected": true },
+
+    { "n": 28, "group": "beIN SPORTS", "name": "beIN SPORTS 1", "id": 748402, "aliases": ["beIN SPORTS FHD 1", "beIN SPORTS HD 1", "beIN SPORTS 4K 1"], "selected": true },
+    { "n": 29, "group": "beIN SPORTS", "name": "beIN SPORTS 2", "id": 748403, "aliases": ["beIN SPORTS FHD 2", "beIN SPORTS HD 2", "beIN SPORTS 4K 2"], "selected": true },
+    { "n": 30, "group": "beIN SPORTS", "name": "beIN SPORTS 3", "id": 748404, "aliases": ["beIN SPORTS FHD 3", "beIN SPORTS HD 3", "beIN SPORTS 4K 3"], "selected": true },
+    { "n": 31, "group": "beIN SPORTS", "name": "beIN SPORTS 4", "id": 748405, "aliases": ["beIN SPORTS FHD 4", "beIN SPORTS HD 4", "beIN SPORTS 4K 4"], "selected": true },
+    { "n": 32, "group": "beIN SPORTS", "name": "beIN SPORTS 5", "id": 748406, "aliases": ["beIN SPORTS FHD 5", "beIN SPORTS HD 5", "beIN SPORTS 4K 5"], "selected": true },
+    { "n": 33, "group": "beIN SPORTS", "name": "beIN SPORTS 6", "id": 748407, "aliases": ["beIN SPORTS FHD 6", "beIN SPORTS HD 6", "beIN SPORTS 4K 6"], "selected": true },
+    { "n": 34, "group": "beIN SPORTS", "name": "beIN SPORTS 7", "id": 748408, "aliases": ["beIN SPORTS FHD 7", "beIN SPORTS HD 7", "beIN SPORTS 4K 7"], "selected": true },
+    { "n": 35, "group": "beIN SPORTS", "name": "beIN SPORTS 8", "id": 748409, "aliases": ["beIN SPORTS FHD 8", "beIN SPORTS HD 8", "beIN SPORTS 4K 8"], "selected": true },
+    { "n": 36, "group": "beIN SPORTS", "name": "beIN SPORTS 9", "id": 748410, "aliases": ["beIN SPORTS FHD 9", "beIN SPORTS HD 9", "beIN SPORTS 4K 9"], "selected": true },
+
+    { "n": 37, "group": "beIN SPORTS Extra", "name": "beIN SPORTS Extra 1", "id": 748445, "aliases": ["beIN SPORTS Xtra 1 HD", "beIN SPORTS Xtra 1"], "selected": true },
+    { "n": 38, "group": "beIN SPORTS Extra", "name": "beIN SPORTS Extra 2", "id": 748447, "aliases": ["beIN SPORTS Xtra 2 HD", "beIN SPORTS Xtra 2"], "selected": true },
+    { "n": 39, "group": "beIN SPORTS Extra", "name": "beIN SPORTS Extra 3", "id": 748449, "aliases": ["beIN SPORTS Xtra 3 HD", "beIN SPORTS Xtra 3"], "selected": true },
+    { "n": 40, "group": "beIN SPORTS Extra", "name": "beIN SPORTS Extra 4", "id": 748451, "aliases": ["beIN SPORTS Xtra 4 HD", "beIN SPORTS Xtra 4"], "selected": true },
+    { "n": 41, "group": "beIN SPORTS Extra", "name": "beIN SPORTS Extra 5", "id": 748453, "aliases": ["beIN SPORTS Xtra 5 HD", "beIN SPORTS Xtra 5"], "selected": true },
+    { "n": 42, "group": "beIN SPORTS Extra", "name": "beIN SPORTS Extra 6", "id": 748455, "aliases": ["beIN SPORTS Xtra 6 HD", "beIN SPORTS Xtra 6"], "selected": true },
+
+    { "n": 43, "group": "beIN SPORTS AFC", "name": "beIN SPORTS AFC 1", "aliases": ["beIN SPORTS AFC 1", "beIN AFC 1", "AFC 1"], "selected": true },
+    { "n": 44, "group": "beIN SPORTS AFC", "name": "beIN SPORTS AFC 2", "aliases": ["beIN SPORTS AFC 2", "beIN AFC 2", "AFC 2"], "selected": true }
+  ]
+}

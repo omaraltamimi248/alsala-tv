@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:layoutDirection="rtl">
+
+    <View
+        android:layout_width="520dp"
+        android:layout_height="580dp"
+        android:layout_gravity="top|left"
+        android:layout_marginTop="-130dp"
+        android:layout_marginStart="-130dp"
+        android:background="@drawable/glow" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="36dp"
+        android:layout_marginEnd="36dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:letterSpacing="0.08"
+                android:text="الخطوة ١ من ٣"
+                android:textColor="@color/dimmer"
+                android:textSize="8.5sp" />
+
+            <View
+                android:layout_width="23dp"
+                android:layout_height="1.5dp"
+                android:background="@color/gold" />
+
+            <View
+                android:layout_width="23dp"
+                android:layout_height="1.5dp"
+                android:layout_marginStart="6dp"
+                android:background="@color/hair" />
+
+            <View
+                android:layout_width="23dp"
+                android:layout_height="1.5dp"
+                android:layout_marginStart="6dp"
+                android:background="@color/hair" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/btn_ghost"
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="6dp"
+            android:text="‹  رجوع"
+            android:textColor="@color/muted"
+            android:textSize="9sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="410dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="98dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plex_medium"
+            android:letterSpacing="-0.01"
+            android:text="بيانات الاشتراك"
+            android:textColor="@color/text"
+            android:textSize="31sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="نفس البيانات اللي أعطاك إياها مزوّد الخدمة."
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="عنوان السيرفر" />
+
+            <EditText
+                android:id="@+id/host"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/field_bg"
+                android:fontFamily="@font/plex_regular"
+                android:hint="http://server:8080"
+                android:imeOptions="actionNext"
+                android:inputType="textUri"
+                android:maxLines="1"
+                android:nextFocusDown="@+id/user"
+                android:paddingStart="11dp"
+                android:paddingEnd="11dp"
+                android:singleLine="true"
+                android:textColor="@color/text"
+                android:textColorHint="@color/dimmer"
+                android:textDirection="ltr"
+                android:textSize="13sp" />
+
+            <TextView
+                style="@style/Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:text="اسم المستخدم" />
+
+            <EditText
+                android:id="@+id/user"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/field_bg"
+                android:fontFamily="@font/plex_regular"
+                android:hint="اسم المستخدم"
+                android:imeOptions="actionNext"
+                android:inputType="text"
+                android:maxLines="1"
+                android:nextFocusDown="@+id/pass"
+                android:paddingStart="11dp"
+                android:paddingEnd="11dp"
+                android:singleLine="true"
+                android:textColor="@color/text"
+                android:textColorHint="@color/dimmer"
+                android:textDirection="ltr"
+                android:textSize="13sp" />
+
+            <TextView
+                style="@style/Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:text="كلمة المرور" />
+
+            <EditText
+                android:id="@+id/pass"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/field_bg"
+                android:fontFamily="@font/plex_regular"
+                android:hint="••••••••"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:nextFocusDown="@+id/connect"
+                android:paddingStart="11dp"
+                android:paddingEnd="11dp"
+                android:singleLine="true"
+                android:textColor="@color/text"
+                android:textColorHint="@color/dimmer"
+                android:textDirection="ltr"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/connect"
+            style="@style/PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginTop="22dp"
+            android:text="متابعة" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:textColor="@color/danger"
+            android:textSize="10sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="🔒 تُحفظ على الجهاز فقط، ولا تُرسل لأي طرف آخر."
+            android:textColor="@color/dimmer"
+            android:textSize="9sp" />
+    </LinearLayout>
+</FrameLayout>

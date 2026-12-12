@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BoardRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">37dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="BoardNum">
+        <item name="android:layout_width">21dp</item>
+        <item name="android:layout_height">21dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">8sp</item>
+        <item name="android:textColor">@color/dimmer</item>
+        <item name="android:background">@drawable/board_num</item>
+    </style>
+
+    <style name="BoardLine">
+        <item name="android:layout_width">100dp</item>
+        <item name="android:layout_height">5dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:background">@drawable/board_line</item>
+    </style>
+</resources>

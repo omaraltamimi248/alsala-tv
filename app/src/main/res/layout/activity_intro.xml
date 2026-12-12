@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:layoutDirection="rtl">
+
+    <View
+        android:layout_width="560dp"
+        android:layout_height="620dp"
+        android:layout_gravity="top|right"
+        android:layout_marginTop="-130dp"
+        android:layout_marginEnd="-100dp"
+        android:background="@drawable/glow" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="36dp"
+        android:layout_marginEnd="36dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="5dp"
+            android:layout_height="5dp"
+            android:background="@drawable/dot_gold" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/plex_medium"
+            android:text="@string/app_name"
+            android:textColor="@color/text"
+            android:textSize="11sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.1"
+            android:text="قنوات الصالة"
+            android:textColor="@color/dimmer"
+            android:textSize="9sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="380dp"
+        android:layout_height="214dp"
+        android:layout_gravity="top|left"
+        android:layout_marginLeft="48dp"
+        android:layout_marginTop="150dp"
+        android:background="@drawable/board_bg"
+        android:orientation="vertical"
+        android:padding="13dp">
+
+        <LinearLayout style="@style/BoardRow">
+            <TextView style="@style/BoardNum" android:text="١" android:textColor="@color/gold" />
+            <View style="@style/BoardLine" android:layout_width="95dp" android:alpha="0.35" android:background="@color/gold" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/BoardRow">
+            <TextView style="@style/BoardNum" android:text="٢" />
+            <View style="@style/BoardLine" android:layout_width="125dp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/BoardRow">
+            <TextView style="@style/BoardNum" android:text="٣" />
+            <View style="@style/BoardLine" android:layout_width="75dp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/BoardRow">
+            <TextView style="@style/BoardNum" android:text="٤" />
+            <View style="@style/BoardLine" android:layout_width="108dp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/BoardRow">
+            <TextView style="@style/BoardNum" android:text="٥" />
+            <View style="@style/BoardLine" android:layout_width="125dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="400dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|right"
+        android:layout_marginTop="144dp"
+        android:layout_marginRight="48dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.22"
+            android:text="إعداد مرة واحدة"
+            android:textColor="@color/gold"
+            android:textSize="9sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plex_medium"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.02"
+            android:text="@string/app_name"
+            android:textColor="@color/text"
+            android:textSize="96sp" />
+
+        <View
+            android:layout_width="32dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="15dp"
+            android:background="@color/gold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plex_light"
+            android:lineSpacingMultiplier="1.4"
+            android:text="قنواتك، مرتّبة على تلفزيون الصالة."
+            android:textColor="@color/text_soft"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="340dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:lineSpacingMultiplier="1.75"
+            android:text="بيانات الاشتراك، اختيار القنوات، والتأكد من البث — بعدها تفتح التطبيق وتشغّل مباشرة."
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/next"
+                style="@style/PrimaryButton"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:minWidth="0dp"
+                android:paddingStart="26dp"
+                android:paddingEnd="26dp"
+                android:text="ابدأ الإعداد" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="دقيقتان، مرة واحدة"
+                android:textColor="@color/dimmer"
+                android:textSize="9sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|left"
+        android:layout_marginLeft="36dp"
+        android:layout_marginBottom="28dp"
+        android:text="القنوات تُحفظ على الجهاز — لا يتكرر الإعداد كل مرة."
+        android:textColor="@color/dimmer"
+        android:textSize="8sp" />
+</FrameLayout>

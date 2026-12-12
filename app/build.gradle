@@ -1,0 +1,45 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.alsala.tv'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.alsala.tv"
+        minSdk 26
+        targetSdk 34
+        versionCode 2
+        versionName "1.0.1"
+    }
+
+    signingConfigs {
+        release {
+            if (project.hasProperty('MAJLIS_STORE_FILE')) {
+                storeFile file(project.property('MAJLIS_STORE_FILE'))
+                storePassword project.property('MAJLIS_STORE_PASS')
+                keyAlias project.property('MAJLIS_KEY_ALIAS')
+                keyPassword project.property('MAJLIS_KEY_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
+    implementation 'androidx.media3:media3-ui:1.4.1'
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+}
