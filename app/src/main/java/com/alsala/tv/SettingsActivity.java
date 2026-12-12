@@ -42,6 +42,136 @@ public class SettingsActivity extends Activity {
         });
 
         findViewById(R.id.row_reset).setOnClickListener(v -> showResetDialog());
+
+        findViewById(R.id.row_update).setOnClickListener(v -> checkVersion(false));
+        findViewById(R.id.row_rollback).setOnClickListener(v -> checkVersion(true));
+    }
+
+    // ---------- التحديث والرجوع ----------
+
+    private void checkVersion(boolean rollback) {
+        final TextView note = findViewById(R.id.update_note);
+        note.setText("جارٍ التحقق…");
+
+        new Thread(() -> {
+            UpdateManager.Info info = null;
+            String error = null;
+            try {
+                info = UpdateManager.fetch(rollback ? "rollback" : "latest");
+            } catch (Exception e) {
+                error = "تعذّر الاتصال بالخادم";
+            }
+            final UpdateManager.Info got = info;
+            final String err = error;
+
+            runOnUiThread(() -> {
+                note.setText("يتحقق من وجود إصدار أحدث");
+                if (err != null) {
+                    message("تحديث التطبيق", err);
+                    return;
+                }
+                if (got == null) {
+                    message(rollback ? "العودة للنسخة السابقة" : "تحديث التطبيق",
+                            rollback ? "ما فيه نسخة سابقة متاحة حاليًا."
+                                     : "ما فيه إصدار متاح على الخادم.");
+                    return;
+                }
+                if (rollback) askRollback(got);
+                else askUpdate(got);
+            });
+        }).start();
+    }
+
+    private void askUpdate(UpdateManager.Info info) {
+        int current = UpdateManager.currentVersionCode(this);
+        if (info.code <= current) {
+            message("تحديث التطبيق",
+                    "أنت على أحدث إصدار (" + UpdateManager.currentVersionName(this) + ").");
+            return;
+        }
+        new Dialog(this) {{
+            setContentView(R.layout.dialog_reset);
+            ((TextView) findViewById(R.id.title)).setText("تحديث إلى " + info.name);
+            ((TextView) findViewById(R.id.body)).setText(
+                    (info.notes.isEmpty() ? "إصدار جديد من التطبيق." : info.notes)
+                            + "\n\nالقنوات وترتيبها تبقى كما هي.");
+            Button cancel = findViewById(R.id.cancel);
+            Button confirm = findViewById(R.id.confirm);
+            cancel.setText("إلغاء");
+            confirm.setText("تحديث");
+            cancel.setOnClickListener(v -> dismiss());
+            confirm.setOnClickListener(v -> {
+                dismiss();
+                downloadAndInstall(info);
+            });
+        }}.show();
+    }
+
+    private void askRollback(UpdateManager.Info info) {
+        int current = UpdateManager.currentVersionCode(this);
+        if (info.code <= current) {
+            message("العودة للنسخة السابقة",
+                    "النسخة المتاحة تحمل رقم بناء أقل، وأندرويد يمنع التراجع التلقائي.\n"
+                            + "تحتاج نسخة رجوع برقم بناء أعلى — تجهّز عند الحاجة.");
+            return;
+        }
+        new Dialog(this) {{
+            setContentView(R.layout.dialog_reset);
+            ((TextView) findViewById(R.id.title)).setText("العودة إلى " + info.name);
+            ((TextView) findViewById(R.id.body)).setText(
+                    "سيتم تثبيت نسخة أقدم من التطبيق.\n\nالقنوات وترتيبها وبيانات الاشتراك تبقى كما هي.");
+            Button cancel = findViewById(R.id.cancel);
+            Button confirm = findViewById(R.id.confirm);
+            cancel.setText("إلغاء");
+            confirm.setText("رجوع");
+            cancel.setOnClickListener(v -> dismiss());
+            confirm.setOnClickListener(v -> {
+                dismiss();
+                downloadAndInstall(info);
+            });
+        }}.show();
+    }
+
+    private void downloadAndInstall(UpdateManager.Info info) {
+        if (UpdateManager.needsInstallPermission(this)) {
+            message("السماح بالتثبيت",
+                    "اسمح للتطبيق بتثبيت التحديثات، ثم أعد المحاولة من الإعدادات.");
+            UpdateManager.openInstallPermission(this);
+            return;
+        }
+
+        final Dialog progress = new Dialog(this);
+        progress.setContentView(R.layout.dialog_progress);
+        progress.setCancelable(false);
+        progress.show();
+
+        new Thread(() -> {
+            String error = null;
+            java.io.File apk = null;
+            try {
+                apk = UpdateManager.download(this, info);
+            } catch (Exception e) {
+                error = "تعذّر تنزيل التحديث";
+            }
+            final java.io.File file = apk;
+            final String err = error;
+            runOnUiThread(() -> {
+                if (progress.isShowing()) progress.dismiss();
+                if (err != null || file == null) {
+                    message("تحديث التطبيق", err == null ? "تعذّر التنزيل" : err);
+                    return;
+                }
+                UpdateManager.install(this, file);
+            });
+        }).start();
+    }
+
+    private void message(String title, String body) {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(body)
+                .setPositiveButton("حسنًا", null)
+                .show();
     }
 
     @Override
@@ -68,6 +198,7 @@ public class SettingsActivity extends Activity {
         }
 
         sb.append("   ·   الاتصالات: ").append(Prefs.maxConn(this));
+        sb.append("   ·   الإصدار ").append(UpdateManager.currentVersionName(this));
         info.setText(sb.toString());
     }
 
