@@ -62,7 +62,7 @@ public final class UpdateManager {
 
     /** يقرأ قسمًا من version.json: "latest" أو "rollback". */
     public static Info fetch(String key) throws Exception {
-        HttpURLConnection c = (HttpURLConnection) new URL(VERSION_URL).openConnection();
+        HttpURLConnection c = (HttpURLConnection) new URL(VERSION_URL + "?t=" + System.currentTimeMillis()).openConnection();
         c.setConnectTimeout(10000);
         c.setReadTimeout(10000);
         c.setRequestProperty("Cache-Control", "no-cache");
