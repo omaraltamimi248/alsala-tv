@@ -34,11 +34,39 @@ public final class ChannelStore {
         if (f.exists()) {
             try (InputStream in = new FileInputStream(f)) {
                 List<Channel> list = parse(readAll(in));
-                if (!list.isEmpty()) return list;
+                if (!list.isEmpty()) return migrate(list);
             } catch (Exception ignored) {
             }
         }
         return Channels.loadAssets(c);
+    }
+
+    /**
+     * ترحيل القنوات المحفوظة عند المستخدم: إزالة قنوات سُحبت من القائمة،
+     * وربط «المجد العامة» بمعرّفها الصحيح عند المزوّد، ثم إعادة ترقيم المتاح.
+     */
+    private static List<Channel> migrate(List<Channel> list) {
+        list.removeIf(ch -> "الصحراء".equals(ch.name)
+                || "المرقاب".equals(ch.name)
+                || "الأماكن".equals(ch.name));
+
+        for (Channel ch : list) {
+            if ("قناة المجد العامة".equals(ch.name)) {
+                if (ch.pinnedId != 759367) ch.streamId = -1;   // نعيد المطابقة
+                ch.pinnedId = 759367;          // AR: ALMAJED GERNERAL
+                boolean has = false;
+                for (String a : ch.aliases) {
+                    if (a.equalsIgnoreCase("Al majed general")) has = true;
+                }
+                if (!has) ch.aliases.add("Al majed general");
+            }
+        }
+
+        int n = 1;
+        for (Channel ch : list) {
+            if (ch.selected) ch.number = n++;
+        }
+        return list;
     }
 
     public static void save(Context c, List<Channel> channels) {
