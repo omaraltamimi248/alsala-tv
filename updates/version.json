@@ -1,14 +1,4 @@
 {
-  "latest": {
-    "versionCode": 7,
-    "versionName": "1.0.4",
-    "url": "https://github.com/omaraltamimi248/alsala-tv/releases/download/v1.0.4/app-release.apk",
-    "notes": "حذف ثلاث قنوات غير متوفرة، وإصلاح قناة المجد العامة."
-  },
-  "rollback": {
-    "versionCode": 6,
-    "versionName": "1.0.1 (رجوع)",
-    "url": "https://github.com/omaraltamimi248/alsala-tv/releases/download/v1.0.1-rollback2/app-release.apk",
-    "notes": "الرجوع للنسخة السابقة"
-  }
+  "latest": null,
+  "rollback": null
 }
