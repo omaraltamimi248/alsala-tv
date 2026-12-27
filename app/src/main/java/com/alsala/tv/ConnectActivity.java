@@ -68,12 +68,15 @@ public class ConnectActivity extends Activity {
         ImageView image = findViewById(R.id.qr);
         View card = findViewById(R.id.qr_card);
         qrServer = new QrLoginServer(this, (h, u, p) -> runOnUiThread(() -> {
-            host.setText(h);
-            user.setText(u);
-            pass.setText(p);
-            status.setTextColor(0xFF8FA0B3);
-            status.setText("وصلت البيانات من الجوال — جارٍ الربط…");
-            doConnect();
+            try {
+                host.setText(h);
+                user.setText(u);
+                pass.setText(p);
+                status.setTextColor(0xFF8FA0B3);
+                status.setText("وصلت البيانات من الجوال — جارٍ الربط…");
+                doConnect();
+            } catch (Throwable ignored) {
+            }
         }));
 
         new Thread(() -> {

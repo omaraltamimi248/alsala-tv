@@ -21,6 +21,20 @@ public class SplashActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        String crash = AlsalaApp.takeCrashReport(this);
+        if (crash != null) {
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle("تفاصيل آخر خطأ")
+                    .setMessage(crash)
+                    .setCancelable(false)
+                    .setPositiveButton("حسنًا", (d, w) -> startFlow())
+                    .show();
+            return;
+        }
+        startFlow();
+    }
+
+    private void startFlow() {
         // أول مرة أو بيانات ناقصة: المسار التعليمي كما هو.
         if (!Prefs.hasAccount(this) || !Prefs.get(this).getBoolean("setup_done", false)) {
             go(IntroActivity.class);

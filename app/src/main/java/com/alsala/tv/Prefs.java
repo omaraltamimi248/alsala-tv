@@ -56,7 +56,7 @@ public final class Prefs {
                 .putString("host", host)
                 .putString("user", user)
                 .putString("pass", pass)
-                .apply();
+                .commit();
     }
 
     /** معلومات الاشتراك بعد الدخول: تاريخ الانتهاء وعدد الاتصالات. */
