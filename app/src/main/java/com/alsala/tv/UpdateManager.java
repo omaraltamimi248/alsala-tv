@@ -106,14 +106,19 @@ public final class UpdateManager {
         return out;
     }
 
-    /** يفتح مُثبّت النظام لهذا الملف. */
-    public static void install(Context c, File apk) {
-        Uri uri = FileProvider.getUriForFile(c, c.getPackageName() + ".files", apk);
-        Intent i = new Intent(Intent.ACTION_VIEW);
-        i.setDataAndType(uri, "application/vnd.android.package-archive");
-        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        c.startActivity(i);
+    /** يفتح مُثبّت النظام لهذا الملف. يرجع false إذا ما قدرنا نفتحه. */
+    public static boolean install(Context c, File apk) {
+        try {
+            Uri uri = FileProvider.getUriForFile(c, c.getPackageName() + ".files", apk);
+            Intent i = new Intent(Intent.ACTION_VIEW);
+            i.setDataAndType(uri, "application/vnd.android.package-archive");
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(i);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     /** هل يحتاج المستخدم السماح بالتثبيت من هذا التطبيق؟ */
@@ -125,9 +130,18 @@ public final class UpdateManager {
     }
 
     public static void openInstallPermission(Context c) {
-        Intent i = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                Uri.parse("package:" + c.getPackageName()));
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        c.startActivity(i);
+        try {
+            Intent i = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + c.getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(i);
+        } catch (Exception e) {
+            try {
+                Intent i = new Intent(Settings.ACTION_SECURITY_SETTINGS);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                c.startActivity(i);
+            } catch (Exception ignored) {
+            }
+        }
     }
 }

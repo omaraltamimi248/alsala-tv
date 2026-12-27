@@ -135,14 +135,9 @@ public class SettingsActivity extends Activity {
         }}.show();
     }
 
-    private void downloadAndInstall(UpdateManager.Info info) {
-        if (UpdateManager.needsInstallPermission(this)) {
-            message("السماح بالتثبيت",
-                    "اسمح للتطبيق بتثبيت التحديثات، ثم أعد المحاولة من الإعدادات.");
-            UpdateManager.openInstallPermission(this);
-            return;
-        }
+    private java.io.File pendingInstall;
 
+    private void downloadAndInstall(UpdateManager.Info info) {
         final Dialog progress = new Dialog(this);
         progress.setContentView(R.layout.dialog_progress);
         progress.setCancelable(false);
@@ -164,7 +159,17 @@ public class SettingsActivity extends Activity {
                     message("تحديث التطبيق", err == null ? "تعذّر التنزيل" : err);
                     return;
                 }
-                UpdateManager.install(this, file);
+                if (UpdateManager.needsInstallPermission(this)) {
+                    // نُكمل التثبيت تلقائيًا أول ما يرجع من صفحة السماح.
+                    pendingInstall = file;
+                    message("السماح بالتثبيت",
+                            "نزّلنا التحديث. اسمح للتطبيق بتثبيت التحديثات — وبعدها يكمل التثبيت تلقائيًا.");
+                    UpdateManager.openInstallPermission(this);
+                    return;
+                }
+                if (!UpdateManager.install(this, file)) {
+                    message("تحديث التطبيق", "تعذّر فتح مُثبّت النظام.");
+                }
             });
         }).start();
     }
@@ -181,6 +186,15 @@ public class SettingsActivity extends Activity {
     protected void onResume() {
         super.onResume();
         updateInfo();
+
+        // رجع من صفحة السماح: نفتح المُثبّت تلقائيًا ونخلي النظام هو اللي يقرر.
+        if (pendingInstall != null) {
+            java.io.File f = pendingInstall;
+            pendingInstall = null;
+            if (!UpdateManager.install(this, f)) {
+                message("تحديث التطبيق", "تعذّر فتح مُثبّت النظام. جرّب تحديث التطبيق مرة ثانية.");
+            }
+        }
     }
 
     private void updateInfo() {
