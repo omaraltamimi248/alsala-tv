@@ -33,7 +33,12 @@ public final class Xtream {
     }
 
     private String enc(String s) {
-        return URLEncoder.encode(s, StandardCharsets.UTF_8);
+        // نستخدم النسخة القديمة (String) لأن نسخة Charset تحتاج أندرويد 13+
+        try {
+            return URLEncoder.encode(s, "UTF-8");
+        } catch (Exception e) {
+            return s;
+        }
     }
 
     private String api(String extra) {
