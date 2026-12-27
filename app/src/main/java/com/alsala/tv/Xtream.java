@@ -24,12 +24,29 @@ public final class Xtream {
     public final String pass;
 
     public Xtream(String host, String user, String pass) {
-        String h = host == null ? "" : host.trim();
+        String h = cleanHost(host);
         while (h.endsWith("/")) h = h.substring(0, h.length() - 1);
         if (!h.startsWith("http://") && !h.startsWith("https://")) h = "http://" + h;
         this.base = h;
         this.user = user == null ? "" : user.trim();
         this.pass = pass == null ? "" : pass;
+    }
+
+    /**
+     * تنظيف عنوان السيرفر: تحويل الأرقام العربية والفارسة إلى إنجليزية،
+     * وتصحيح النقطتين إذا جايا من كيبورد عربي (؛ ： …)، وحذف المسافات.
+     */
+    public static String cleanHost(String host) {
+        if (host == null) return "";
+        StringBuilder sb = new StringBuilder();
+        for (char c : host.trim().toCharArray()) {
+            if (c >= '٠' && c <= '٩') c = (char) ('0' + (c - '٠'));
+            else if (c >= '۰' && c <= '۹') c = (char) ('0' + (c - '۰'));
+            else if (c == '؛' || c == '：' || c == '﹕' || c == '∶') c = ':';
+            if (c == ' ' || c == '\u00a0' || c == '\u200e' || c == '\u200f') continue;
+            sb.append(c);
+        }
+        return sb.toString();
     }
 
     private String enc(String s) {

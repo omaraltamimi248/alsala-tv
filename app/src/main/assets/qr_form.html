@@ -54,7 +54,10 @@ button:disabled{opacity:.55}
 <script>
 var b=document.getElementById('send');
 b.addEventListener('click',function(){
-  var h=document.getElementById('host').value.trim();
+  var h=document.getElementById('host').value.trim()
+    .replace(/[\u0660-\u0669]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x0660+48);})
+    .replace(/[\u06F0-\u06F9]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x06F0+48);})
+    .replace(/[\u061B\uFF1A\uFE55\u2236]/g,':').replace(/\s+/g,'');
   var u=document.getElementById('user').value.trim();
   var p=document.getElementById('pass').value;
   var e=document.getElementById('err');

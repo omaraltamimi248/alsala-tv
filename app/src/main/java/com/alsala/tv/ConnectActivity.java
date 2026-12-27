@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -37,6 +38,17 @@ public class ConnectActivity extends Activity {
         pass.setText(Prefs.pass(this));
 
         connect.setOnClickListener(v -> doConnect());
+
+        // إظهار/إخفاء كلمة المرور
+        ImageButton eye = findViewById(R.id.pass_toggle);
+        eye.setOnClickListener(v -> {
+            boolean showing = pass.getTransformationMethod() == null;
+            pass.setTransformationMethod(showing
+                    ? android.text.method.PasswordTransformationMethod.getInstance()
+                    : null);
+            eye.setImageResource(showing ? R.drawable.ic_eye : R.drawable.ic_eye_off);
+            pass.setSelection(pass.getText().length());
+        });
 
         // على الريموت: زر OK في الكيبورد ينقل للحقل التالي بدل ما يعلق بالسطر.
         host.setOnEditorActionListener((v, actionId, event) -> {
@@ -100,7 +112,7 @@ public class ConnectActivity extends Activity {
     }
 
     private void doConnect() {
-        final String h = host.getText().toString().trim();
+        final String h = Xtream.cleanHost(host.getText().toString());
         final String u = user.getText().toString().trim();
         final String p = pass.getText().toString();
 
