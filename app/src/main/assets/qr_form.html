@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بيانات الاشتراك</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#0B0C0E;color:#F2EFE8;font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif;padding:28px 22px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.dot{width:11px;height:11px;border-radius:50%;background:#C9A227}
+.logo span{font-size:22px;font-weight:600}
+h1{font-size:32px;font-weight:600;line-height:1.3}
+.sub{color:#8A8F97;font-size:15px;line-height:1.7;margin-top:8px}
+label{display:block;color:#B8B3A9;font-size:15px;margin:24px 0 8px}
+input{width:100%;height:56px;border-radius:14px;background:#15181D;border:1.5px solid #2A2E36;color:#F2EFE8;font-size:18px;padding:0 16px;direction:ltr;font-family:ui-monospace,Menlo,monospace}
+input:focus{outline:none;border-color:#C9A227}
+button{width:100%;height:60px;margin-top:32px;border-radius:16px;background:#F2EFE8;color:#111316;font-size:21px;font-weight:700;border:none;font-family:inherit}
+button:disabled{opacity:.55}
+.err{color:#E0574F;font-size:15px;margin-top:14px;text-align:center;min-height:20px}
+.note{color:#5D626A;font-size:13px;text-align:center;margin-top:16px;line-height:1.6}
+.ok{display:none;text-align:center;padding-top:90px}
+.ok .ring{width:92px;height:92px;border-radius:50%;border:4px solid #4CAF7D;color:#4CAF7D;font-size:46px;display:flex;align-items:center;justify-content:center;margin:0 auto 26px}
+.ok h2{font-size:27px;font-weight:600}
+.ok p{color:#8A8F97;font-size:16px;margin-top:12px;line-height:1.8}
+</style>
+</head>
+<body>
+<div id="form">
+  <div class="logo"><div class="dot"></div><span>الصالة</span></div>
+  <h1>بيانات الاشتراك</h1>
+  <div class="sub">نفس البيانات اللي أعطاك إياها مزوّد الخدمة. ترسلها للتلفزيون مباشرة.</div>
+
+  <label for="host">عنوان السيرفر</label>
+  <input id="host" placeholder="http://server:8080" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+  <label for="user">اسم المستخدم</label>
+  <input id="user" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+  <label for="pass">كلمة المرور</label>
+  <input id="pass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+  <button id="send">إرسال للتلفزيون</button>
+  <div class="err" id="err"></div>
+  <div class="note">تبقى بياناتك داخل شبكتك — ما تُرسل لأي جهة.</div>
+</div>
+
+<div class="ok" id="done">
+  <div class="ring">✓</div>
+  <h2>تم الإرسال للتلفزيون</h2>
+  <p>راجع شاشة التلفزيون — يكمل الربط تلقائيًا.<br>تقدر تقفل هالصفحة.</p>
+</div>
+
+<script>
+var b=document.getElementById('send');
+b.addEventListener('click',function(){
+  var h=document.getElementById('host').value.trim();
+  var u=document.getElementById('user').value.trim();
+  var p=document.getElementById('pass').value;
+  var e=document.getElementById('err');
+  e.textContent='';
+  if(!h||!u||!p){e.textContent='عبّ الحقول الثلاثة أول.';return;}
+  b.disabled=true;b.textContent='جارٍ الإرسال…';
+  fetch('/save',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'host='+encodeURIComponent(h)+'&user='+encodeURIComponent(u)+'&pass='+encodeURIComponent(p)})
+  .then(function(r){if(!r.ok)throw 1;document.getElementById('form').style.display='none';document.getElementById('done').style.display='block';})
+  .catch(function(){b.disabled=false;b.textContent='إرسال للتلفزيون';e.textContent='ما وصل للتلفزيون — تأكد إنك على نفس الشبكة وحاول مرة ثانية.';});
+});
+</script>
+</body>
+</html>

@@ -8,8 +8,8 @@ android {
         applicationId "com.alsala.tv"
         minSdk 26
         targetSdk 34
-        versionCode 7
-        versionName "1.0.4"
+        versionCode 11
+        versionName "1.0.8"
     }
 
     signingConfigs {
@@ -42,4 +42,5 @@ dependencies {
     implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
     implementation 'androidx.media3:media3-ui:1.4.1'
     implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+    implementation 'com.google.zxing:core:3.5.3'
 }

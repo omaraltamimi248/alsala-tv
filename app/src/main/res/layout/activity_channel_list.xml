@@ -51,6 +51,19 @@
             android:layout_weight="1" />
 
         <Button
+            android:id="@+id/options"
+            android:layout_width="112dp"
+            android:layout_height="30dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/btn_ghost"
+            android:minWidth="0dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="⚙ الخيارات"
+            android:textColor="@color/text"
+            android:textSize="10sp" />
+
+        <Button
             android:id="@+id/play_all"
             style="@style/PrimaryButton"
             android:layout_width="130dp"

@@ -43,6 +43,9 @@ public class SettingsActivity extends Activity {
 
         findViewById(R.id.row_reset).setOnClickListener(v -> showResetDialog());
 
+        findViewById(R.id.row_channels).setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, ManageActivity.class)));
+
         findViewById(R.id.row_update).setOnClickListener(v -> checkVersion(false));
         findViewById(R.id.row_rollback).setOnClickListener(v -> checkVersion(true));
     }

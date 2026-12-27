@@ -49,7 +49,7 @@ public class ManageActivity extends Activity {
         String[] items = {
                 getString(R.string.manage_edit),
                 getString(R.string.manage_source),
-                ch.hidden ? getString(R.string.manage_show) : getString(R.string.manage_hide),
+                ch.selected ? getString(R.string.manage_hide) : getString(R.string.manage_show),
                 getString(R.string.manage_delete)
         };
         new AlertDialog.Builder(this)
@@ -58,7 +58,8 @@ public class ManageActivity extends Activity {
                     switch (which) {
                         case 0: editName(ch); break;
                         case 1: pickSource(ch); break;
-                        case 2: ch.hidden = !ch.hidden; ChannelStore.save(this, Session.channels); adapter.notifyDataSetChanged(); break;
+                        case 2: ch.selected = !ch.selected; ch.hidden = !ch.selected;
+                                ChannelStore.save(this, Session.channels); adapter.notifyDataSetChanged(); break;
                         default: delete(ch); break;
                     }
                 })

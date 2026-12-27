@@ -41,12 +41,14 @@ public class ChannelListActivity extends Activity {
         list = findViewById(R.id.list);
         status = findViewById(R.id.status);
         playAll = findViewById(R.id.play_all);
-
         list.setLayoutManager(new LinearLayoutManager(this));
         adapter = new ChannelAdapter();
         list.setAdapter(adapter);
 
         playAll.setOnClickListener(v -> openPlayer(0));
+
+        findViewById(R.id.options).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
 
         // الإعدادات مخفية: ضغط مطوّل على اسم «مجلس».
         View brand = findViewById(R.id.brand);
@@ -77,7 +79,7 @@ public class ChannelListActivity extends Activity {
     private void rebuildVisible() {
         visible.clear();
         for (Channel c : Session.channels) {
-            if (c.selected && !c.hidden) visible.add(c);
+            if (c.selected) visible.add(c);
         }
     }
 
@@ -223,7 +225,7 @@ public class ChannelListActivity extends Activity {
 
     private void renumber() {
         int n = 1;
-        for (Channel c : Session.channels) c.number = n++;
+        for (Channel c : Session.channels) if (c.selected) c.number = n++;
     }
 
     // ---------- قائمة الخيارات ----------

@@ -63,6 +63,12 @@ public class AddActivity extends Activity {
         });
 
         loadCategories();
+        search.postDelayed(() -> {
+            search.requestFocus();
+            android.view.inputmethod.InputMethodManager im =
+                    (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (im != null) im.showSoftInput(search, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+        }, 400);
     }
 
     private void loadCategories() {
@@ -143,7 +149,7 @@ public class AddActivity extends Activity {
             results.clear();
             results.addAll(out);
             adapter.notifyDataSetChanged();
-            status.setText(out.isEmpty() ? getString(R.string.add_none) : label);
+            status.setText(out.isEmpty() ? getString(R.string.add_none) : label + " — اختر القناة لإضافتها");
             list.requestFocus();
         });
     }
@@ -155,7 +161,10 @@ public class AddActivity extends Activity {
                 return;
             }
         }
-        Channel ch = new Channel(Session.channels.size() + 1, s.name, new ArrayList<>(), s.id);
+        int max = 0;
+        for (Channel c : Session.channels) max = Math.max(max, c.number);
+        Channel ch = new Channel(max + 1, s.name, new ArrayList<>(), s.id);
+        ch.selected = true;
         ch.streamId = s.id;
         ch.logo = s.icon;
         ch.verified = 1;

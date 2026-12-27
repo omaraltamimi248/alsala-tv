@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import org.json.JSONObject;
@@ -18,6 +19,7 @@ public class ConnectActivity extends Activity {
     private EditText pass;
     private Button connect;
     private TextView status;
+    private QrLoginServer qrServer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +59,41 @@ public class ConnectActivity extends Activity {
 
         if (host.getText().length() == 0) host.requestFocus();
         else connect.requestFocus();
+
+        startQrEntry();
+    }
+
+    /** باركود يدخل منه المستخدم بياناته من الجوال بدل الريموت. */
+    private void startQrEntry() {
+        ImageView image = findViewById(R.id.qr);
+        View card = findViewById(R.id.qr_card);
+        qrServer = new QrLoginServer(this, (h, u, p) -> runOnUiThread(() -> {
+            host.setText(h);
+            user.setText(u);
+            pass.setText(p);
+            status.setTextColor(0xFF8FA0B3);
+            status.setText("وصلت البيانات من الجوال — جارٍ الربط…");
+            doConnect();
+        }));
+
+        new Thread(() -> {
+            String url = qrServer.start();
+            android.graphics.Bitmap bmp = url == null ? null : QrLoginServer.qr(url, 480);
+            runOnUiThread(() -> {
+                if (bmp == null) {
+                    card.setVisibility(View.GONE);
+                    return;
+                }
+                image.setImageBitmap(bmp);
+                card.setVisibility(View.VISIBLE);
+            });
+        }).start();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (qrServer != null) qrServer.stop();
     }
 
     private void doConnect() {
