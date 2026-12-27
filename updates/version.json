@@ -1,4 +1,9 @@
 {
-  "latest": null,
+  "latest": {
+    "versionCode": 11,
+    "versionName": "1.0.8",
+    "url": "https://github.com/omaraltamimi248/alsala-tv/releases/download/v1.0.8/app-release.apk",
+    "notes": ""
+  },
   "rollback": null
 }
