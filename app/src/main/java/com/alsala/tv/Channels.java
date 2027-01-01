@@ -21,6 +21,8 @@ public final class Channels {
     private static final int SCORE_EXACT = 100;
     private static final int SCORE_ALIAS = 95;
     private static final int SCORE_CONTAINS = 70;
+    private static final int SCORE_FUZZY = 60;
+    private static final int SIM_MIN = 80;
 
     private Channels() {
     }
@@ -80,6 +82,10 @@ public final class Channels {
             if (sn.equals(w)) return true;
             if (w.length() >= 4 && (sn.contains(w) || w.contains(sn))) return true;
         }
+        // بحث مرن: تشابه تقريبي (يتحمل الجمع/الأخطاء الإملائية)
+        for (String w : norms) {
+            if (w.length() >= 4 && similarity(sn, w) >= SIM_MIN) return true;
+        }
         return false;
     }
 
@@ -120,7 +126,7 @@ public final class Channels {
                 }
             }
 
-            boolean accept = best >= SCORE_ALIAS || (best >= SCORE_CONTAINS && bestCount == 1);
+            boolean accept = best >= SCORE_ALIAS || best >= SCORE_FUZZY;
             if (accept && bestId > 0) {
                 ch.streamId = bestId;
                 ch.logo = bestLogo == null ? "" : bestLogo;
@@ -138,6 +144,8 @@ public final class Channels {
             String an = norm(a);
             if (!an.isEmpty() && streamNorm.equals(an)) return SCORE_ALIAS;
         }
+        // رقم القناة في النهاية لازم يتطابق (1 ≠ 10)
+        if (!trailingDigits(streamNorm).equals(trailingDigits(targetNorm))) return 0;
         if (targetNorm.length() >= 4) {
             // «يبدأ بـ» فقط وبفارق قصير، وإلا يطابق «الصحراء» مسلسل «لؤلؤة امير الصحراء».
             if (streamNorm.startsWith(targetNorm) && streamNorm.length() - targetNorm.length() <= 4) {
@@ -147,7 +155,50 @@ public final class Channels {
                 return SCORE_CONTAINS;
             }
         }
+        // بحث مرن: تشابه تقريبي مع الاسم أو أي اسم بديل
+        int sim = similarity(streamNorm, targetNorm);
+        for (String a : aliases) {
+            String an = norm(a);
+            if (!an.isEmpty()) sim = Math.max(sim, similarity(streamNorm, an));
+        }
+        if (sim >= SIM_MIN) return SCORE_FUZZY + Math.min(19, (sim - SIM_MIN) / 2);
         return 0;
+    }
+
+    private static String trailingDigits(String s) {
+        int i = s.length();
+        while (i > 0 && Character.isDigit(s.charAt(i - 1))) i--;
+        return s.substring(i);
+    }
+
+    /** نسبة تشابه 0..100 (1 - مسافة التحرير / الطول الأطول). */
+    private static int similarity(String a, String b) {
+        int la = a.length(), lb = b.length();
+        int max = Math.max(la, lb);
+        if (max == 0) return 0;
+        if (Math.abs(la - lb) * 100 > max * 25) return 0;
+        int d = levenshtein(a, b);
+        return (int) Math.round(100.0 * (max - d) / max);
+    }
+
+    private static int levenshtein(String a, String b) {
+        int la = a.length(), lb = b.length();
+        int[] prev = new int[lb + 1];
+        int[] cur = new int[lb + 1];
+        for (int j = 0; j <= lb; j++) prev[j] = j;
+        for (int i = 1; i <= la; i++) {
+            cur[0] = i;
+            char ca = a.charAt(i - 1);
+            for (int j = 1; j <= lb; j++) {
+                int cost = ca == b.charAt(j - 1) ? 0 : 1;
+                int v = prev[j] + 1;
+                if (cur[j - 1] + 1 < v) v = cur[j - 1] + 1;
+                if (prev[j - 1] + cost < v) v = prev[j - 1] + cost;
+                cur[j] = v;
+            }
+            int[] t = prev; prev = cur; cur = t;
+        }
+        return prev[lb];
     }
 
     /** مصادر بديلة بنفس اسم القناة (غير المستخدمة). */
@@ -157,7 +208,7 @@ public final class Channels {
         for (ProviderStream s : streams) {
             String sn = norm(s.name);
             if (sn.isEmpty()) continue;
-            if (score(sn, target, ch.aliases) < SCORE_ALIAS) continue;
+            if (score(sn, target, ch.aliases) < SCORE_FUZZY) continue;
             if (!used.contains(s.id) && !out.contains(s.id)) out.add(s.id);
         }
         return out;
@@ -173,7 +224,9 @@ public final class Channels {
         t = t.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
                 .replace('ى', 'ي').replace('ة', 'ه')
                 .replace('ؤ', 'و').replace('ئ', 'ي');
-        t = t.replaceAll("\\b(hd|fhd|uhd|sd|4k|hevc)\\b", " ");
+        t = t.replaceAll("[_\\-.–—:/|┃()\\[\\]+,]+", " ");
+        t = t.replaceAll("\\bbackup\\s*\\d*", " ");
+        t = t.replaceAll("\\b(hd|fhd|uhd|sd|4k|hevc|1080p|720p|fullhd)\\b", " ");
         t = t.replaceAll("[^\\p{L}\\p{N}]+", "");
         if (t.startsWith("قناه")) t = t.substring(4);
         if (t.startsWith("ال") && t.length() > 5) t = t.substring(2);
